@@ -2,71 +2,217 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Profile Card</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1.5rem;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-banner {
+            height: 110px;
+            background: linear-gradient(120deg, #3b82f6, #8b5cf6);
+        }
+
+        .avatar-wrapper {
+            margin-top: -55px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-bg);
+            background-color: #e2e8f0;
+        }
+
+        .card-body {
+            padding: 1rem 1.75rem 2rem;
+        }
+
+        .name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .role {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        .bio {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin: 1rem 0 1.25rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #f1f5f9;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+    </style>
 </head>
 
 <body>
-    <div>
-        <header>
-            <h1>LOGO</h1>
-            <nav>
-                <a href="index.html"><button type="button">Home</button></a>
-                <a href="" target="_blank"><button type="button">Course</button></a>
-                <button type="button">About</button>
-                <a href="contact.html"><button type="button">Contact</button></a>
-                <button type="button">Login</button>
-            </nav>
-        </header>
-        <main>
-            <section>
-                <h2>Welcome to our platform</h2>
-                <p>Learn new skill through practical courses</p>
-                <img src="" alt="logo">
-                <button type="button">Explore Courses</button>
-            </section>
 
-            <section>
-                <h2>Featured courses</h2>
-                <article>
-                    <h3>Course 1: HTML fundamental</h3>
-                    <p>Learn the basic structure of web pages.</p>
-                </article>
+    <article class="profile-card">
+        <div class="card-banner"></div>
 
-                <article>
-                    <h3>Course 2: CSS fundamental</h3>
-                    <p>Learn the basic structure of CSS.</p>
-                </article>
+        <div class="avatar-wrapper">
+            <img src="https://unsplash.com" alt="Profile photo of Maya Lin" class="avatar" />
+        </div>
 
-                <article>
-                    <h3>Course 3: Javascript fundamental</h3>
-                    <p>Learn the basic structure of JS.</p>
-                </article>
-            </section>
+        <div class="card-body">
+            <h1 class="name">Safir Jameel</h1>
+            <p class="role">Full-Stack Web Developer</p>
+            <p class="bio">
+                Building fast, accessible web applications with clean interfaces and scalable backend systems.
+            </p>
 
-            <section>
-                <h2>Testimonials</h2>
-                <article>
-                    <p>"The courses are easy to understand"</p>
-                    <p>Student 1</p>
-                </article>
+            <div class="skills">
+                <span class="skill-tag">HTML & CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Next.js</span>
+                <span class="skill-tag">PostgreSQL</span>
+            </div>
 
-                <article>
-                    <p>"The courses are practical oriented"</p>
-                    <p>Student 2</p>
-                </article>
+            <div class="stats">
+                <div>
+                    <span class="stat-value">42</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div>
+                    <span class="stat-value">1.8k</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div>
+                    <span class="stat-value">310</span>
+                    <span class="stat-label">Following</span>
+                </div>
+            </div>
 
-                <article>
-                    <p>"The practical are very useful"</p>
-                    <p>Student 3</p>
-                </article>
-            </section>
-        </main>
-        <footer>
-            About Us | Contact | Copyright
-        </footer>
-    </div>
+            <div class="actions">
+                <a href="#follow" class="btn btn-primary">Follow</a>
+                <a href="#contact" class="btn btn-outline">Message</a>
+            </div>
+        </div>
+    </article>
+
 </body>
 
 </html>
