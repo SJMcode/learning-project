@@ -73,7 +73,7 @@ main {
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0; /* Prevents the image from squishing when text is long */
-  border: 3px dashed var(--accent-color);
+  border: 3px solid var(--accent-color);
 }
 .hero-content h2 {
   font-size: 2.25rem;
