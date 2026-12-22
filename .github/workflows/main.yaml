@@ -8,6 +8,7 @@ jobs:
     - name: install Nginx
       run: | 
        echo "nginx installation completed"
+       ls -la
        pwd
        exit 1
  job2:
