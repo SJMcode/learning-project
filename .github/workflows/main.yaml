@@ -6,7 +6,10 @@ jobs:
   runs-on: ubuntu-latest
   steps:
     - name: install Nginx
-      run: echo "nginx installation completed"
+      run: | 
+       echo "nginx installation completed"
+       pwd
+       exit 1
  job2:
   runs-on: ubuntu-latest
   steps:
