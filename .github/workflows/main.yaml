@@ -1,0 +1,15 @@
+name: Nginx Installation
+on: push
+
+jobs:
+ job1:
+  runs-on: ubuntu:latest
+  steps:
+    - name: install Nginx
+      run: echo "nginx installation completed"
+ job2:
+  runs-on: ubuntu:latest
+  steps:
+    - name: run script
+      run: echo "run ./services/nginx/script/nginx_install"
+
