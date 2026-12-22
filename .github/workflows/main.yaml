@@ -10,7 +10,7 @@ jobs:
        echo "nginx installation completed"
        ls -la
        pwd
-       exit 1
+       
  job2:
   runs-on: ubuntu-latest
   steps:
