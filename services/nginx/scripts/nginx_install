@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# 0 - create and download ec2 creds (file.pem)
+# 1 - launch an ec2 instance
+# 1.2 - set public ip in DNS A-recod, CNAME
+# 2 - check the port number 80 is locked & check nginx is installed
+# 3. disable server tokens
+set -euo pipefail
+set -x
+
+if [ $# -ne 3 ];
+then
+echo "enter three sites"
+exit 1
+fi
+
+
+SITE_ONE=$1
+SITE_TWO=$2
+SITE_THREE=$3
+
+port=$(ss -Htuln 'sport :80')
+echo $port
+
+# checks empty condition: the 80 port open and nginx path
+if  [ -z "$port" ] && [ -z "$(which nginx)" ];
+
+
+then
+
+        echo "Nginx not installed"
+        sudo apt-get install nginx -y
+if [ $? -ne 0 ];then
+        echo "nginx installation crashed"
+        exit 123
+fi
+
+else
+        echo  "Nginx installed"
+
+if [ -L /etc/nginx/conf.d/http.conf ];then
+        echo "the link exists"
+else
+         echo "link not exists"
+
+         sudo ln -s Nexverse/services/nginx/conf.d/http.conf /etc/nginx/conf.d/http.conf
+         sudo ln -s ~/Nexverse/nginx/sites-available/ser-conf /etc/nginx/sites-available
+         sudo ln -s /etc/nginx/sites-available /etc/nginx/sites-enabled
+
+
+fi
+
+sudo systemctl enable --now nginx
+sudo systemctl reload nginx
+
+curl -I "$SITE_ONE"
+curl -I "$SITE_TWO"
+curl -I "$SITE_THREE"
+
+
+fi
+
