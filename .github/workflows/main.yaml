@@ -14,5 +14,5 @@ jobs:
   runs-on: ubuntu-latest
   steps:
     - name: run script
-      run: echo "run ./services/nginx/script/nginx_install"
+      run: echo "script running"
 
