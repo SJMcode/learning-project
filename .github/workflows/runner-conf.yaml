@@ -4,13 +4,10 @@ jobs:
     runs-on: sjmx1
     steps:
       - name: test runs
-        run: |
-             echo "Hello world"
-             pwd
-             ls -la
-
+        run: echo "Hello world"
+             
   second-job: 
     runs-on: ubuntu-latest
     steps: 
       - name: second test
-        run: echo "sample text" > sample.text
+        run: echo "sample text"
