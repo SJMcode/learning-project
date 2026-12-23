@@ -1,4 +1,13 @@
-on: push
+on: 
+  workflow_dispatch:
+    inputs:
+      name: 
+        description: "person name"
+        required: true
+
+      ip_address:
+        description: "machines ip"
+        required: false
 jobs:
   first-job:
     runs-on: sjmx1
