@@ -1,4 +1,4 @@
-** This is a DevOps, infrastructure, and platform engineering project built incrementally as a hands-on workspace for self-hosted services and automation. It currently contains foundational setups for **Nginx** and **Gitweb**, with CI/CD, Kubernetes, data engineering pipelines, and expanded Nginx services planned next.
+** This repo contains a DevOps, infrastructure, and platform engineering project built incrementally as a hands-on workspace for self-hosted services and automation. It currently contains foundational setups for **Nginx** and **Gitweb**, with CI/CD, Kubernetes, data engineering pipelines, and expanded Nginx services planned next.
 
 ```text
 Nverse/
